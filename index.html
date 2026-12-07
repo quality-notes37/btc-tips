@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support My Work</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f6f8;
+    font-family: Arial, sans-serif;
+    color: #20242b;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    padding: 42px 30px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #737b86;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 28px auto;
+}
+
+.address {
+    background: #f3f4f6;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+button, .donate {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button {
+    background: #e9edf2;
+    color: #252a31;
+    margin-top: 12px;
+}
+
+.donate {
+    background: #f7931a;
+    color: white;
+    margin-top: 12px;
+}
+
+button:hover, .donate:hover {
+    opacity: 0.85;
+}
+
+footer {
+    color: #a0a5ad;
+    font-size: 11px;
+    margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">₿</div>
+
+    <h1>Support My Work</h1>
+
+    <p class="description">
+        If you find my projects useful, you can support
+        my work with a Bitcoin contribution.
+        Every contribution is appreciated.
+    </p>
+
+    <div id="qrcode"></div>
+
+    <p class="description">Bitcoin receiving address</p>
+
+    <div class="address" id="address">
+        bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l
+    </div>
+
+    <button onclick="copyAddress()">
+        Copy Bitcoin Address
+    </button>
+
+    <a class="donate"
+       href="bitcoin:bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l?message=donations">
+        Open Bitcoin Wallet
+    </a>
+
+    <footer>
+        Bitcoin contributions · Thank you for your support
+    </footer>
+
+</div>
+
+<script>
+const address =
+"bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l";
+
+new QRCode(document.getElementById("qrcode"), {
+    text: address,
+    width: 180,
+    height: 180
+});
+
+function copyAddress() {
+    navigator.clipboard.writeText(address)
+        .then(() => alert("Bitcoin address copied!"))
+        .catch(() => alert("Please copy the address manually."));
+}
+</script>
+
+</body>
+</html>
