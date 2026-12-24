@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support My Work</title>
+<title>Support Narrow.One Mods</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -22,21 +22,23 @@ body {
     background: #f5f6f8;
     font-family: Arial, sans-serif;
     color: #20242b;
+    padding: 20px;
 }
 
 .container {
     background: white;
-    width: 90%;
+    width: 100%;
     max-width: 430px;
-    padding: 42px 30px;
-    border-radius: 14px;
+    padding: 38px 28px;
+    border-radius: 16px;
     text-align: center;
     box-shadow: 0 8px 35px rgba(0,0,0,0.06);
 }
 
 .logo {
-    font-size: 38px;
-    margin-bottom: 18px;
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #f7931a;
 }
 
 h1 {
@@ -56,11 +58,22 @@ h1 {
     margin: 28px auto;
 }
 
+#qrcode img {
+    max-width: 100%;
+    height: auto;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
 .address {
     background: #f3f4f6;
     padding: 14px;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: 13px;
     overflow-wrap: anywhere;
     line-height: 1.6;
 }
@@ -84,8 +97,8 @@ button {
 }
 
 .donate {
-    background: #f7931a;
-    color: white;
+    background: #f5b900;
+    color: #171717;
     margin-top: 12px;
 }
 
@@ -105,52 +118,57 @@ footer {
 
 <div class="container">
 
-    <div class="logo">₿</div>
+    <div class="logo">⚡</div>
 
-    <h1>Support My Work</h1>
+    <h1>Support Narrow.One Mods</h1>
 
     <p class="description">
-        If you find my projects useful, you can support
-        my work with a Bitcoin contribution.
-        Every contribution is appreciated.
+        If you find our projects useful, you can support
+        our work with a Bitcoin contribution.
+        Every contribution is appreciated!
     </p>
 
     <div id="qrcode"></div>
 
-    <p class="description">Bitcoin receiving address</p>
+    <p class="label">Lightning Address</p>
 
     <div class="address" id="address">
-        bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l
+        hopefulbaby26@walletofsatoshi.com
     </div>
 
     <button onclick="copyAddress()">
-        Copy Bitcoin Address
+        Copy Lightning Address
     </button>
 
     <a class="donate"
-       href="bitcoin:bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l?message=donations">
-        Open Bitcoin Wallet
+       href="lightning:hopefulbaby26@walletofsatoshi.com">
+        Open Lightning Wallet
     </a>
 
     <footer>
-        Bitcoin contributions · Thank you for your support
+        Bitcoin donations via Lightning Network
+        <br><br>
+        Thank you for supporting our work!
     </footer>
 
 </div>
 
 <script>
-const address =
-"bc1q4jfpakzd68ryszyermrlmjcy4550euwsf7q80l";
+const address = "hopefulbaby26@walletofsatoshi.com";
+
+const lnurl =
+"https://walletofsatoshi.com/.well-known/lnurlp/hopefulb";
 
 new QRCode(document.getElementById("qrcode"), {
-    text: address,
-    width: 180,
-    height: 180
+    text: lnurl,
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.M
 });
 
 function copyAddress() {
     navigator.clipboard.writeText(address)
-        .then(() => alert("Bitcoin address copied!"))
+        .then(() => alert("Lightning Address copied!"))
         .catch(() => alert("Please copy the address manually."));
 }
 </script>
